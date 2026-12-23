@@ -40,5 +40,15 @@ describe("PaymentCard", () => {
     expect(within(region).getByText("DEMO-853933")).toBeVisible();
     expect(within(region).getByText("Счёт аннулирован")).toBeVisible();
     expect(within(region).queryByText(/131\s786/)).toBeNull();
+    expect(within(region).queryByText("К оплате")).toBeNull();
+  });
+
+  it("без выставленного счета не показывает сумму к оплате", () => {
+    render(PaymentCard, { props: { view: buildOrderView(demoOrder, "received") } });
+
+    const region = screen.getByRole("region", { name: "Оплата" });
+
+    expect(within(region).getByText("Счёт не выставлен")).toBeVisible();
+    expect(within(region).queryByText("К оплате")).toBeNull();
   });
 });

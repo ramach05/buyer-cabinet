@@ -9,7 +9,7 @@
 [![pnpm](https://img.shields.io/badge/pnpm-10.15-orange)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)](tsconfig.json)
 [![Vue](https://img.shields.io/badge/Vue-3.5-42b883)](package.json)
-[![Tests](https://img.shields.io/badge/tests-43%20Vitest%20%2B%2019%20Playwright-brightgreen)](#тесты-и-ci)
+[![Tests](https://img.shields.io/badge/tests-44%20Vitest%20%2B%2019%20Playwright-brightgreen)](#тесты-и-ci)
 
 **Демо:** https://ramach05.github.io/buyer-cabinet/
 
@@ -179,7 +179,7 @@ e2e/                   # Playwright: десктоп и телефон
 ## Тесты и CI
 
 ```text
-43 теста Vitest — модель и компоненты
+44 теста Vitest — модель и компоненты
   · деньги и форматирование (копейки, суммы, количество)
   · схема данных: расхождение суммы, позиция с ценой без подбора
   · представление: счётчики, предварительный и окончательный итог, отмена,

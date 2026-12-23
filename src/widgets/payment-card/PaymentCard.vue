@@ -31,6 +31,7 @@ const amountLabel = computed(() => {
   }
   return "К оплате";
 });
+const hasAmount = computed(() => amount.value !== "—");
 </script>
 
 <template>
@@ -47,7 +48,7 @@ const amountLabel = computed(() => {
         <dt class="text-slate-500">Счёт</dt>
         <dd class="font-medium text-slate-800">{{ invoiceNumber }}</dd>
       </div>
-      <div class="flex items-baseline justify-between gap-3">
+      <div v-if="hasAmount" class="flex items-baseline justify-between gap-3">
         <dt class="text-slate-500">{{ amountLabel }}</dt>
         <dd class="font-medium tabular-nums text-slate-800">{{ amount }}</dd>
       </div>
