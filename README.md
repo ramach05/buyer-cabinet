@@ -47,12 +47,12 @@
 
 ```mermaid
 flowchart TD
-  received["Заявка получена"] -->|начат подбор| matching["Подбираем товары"]
-  matching -->|нет товара| clarification["Нужно уточнение"]
-  clarification -->|позиция исключена| offerReady["Предложение готово"]
+  received["Заявка<br/>получена"] -->|начат подбор| matching["Подбираем<br/>товары"]
+  matching -->|нет товара| clarification["Нужно<br/>уточнение"]
+  clarification -->|позиция исключена| offerReady["Предложение<br/>готово"]
   clarification -->|позиция в подборе| matching
   matching -->|все обработаны| offerReady
-  offerReady -->|подтвердил| confirmed["Заявка подтверждена"]
+  offerReady -->|подтвердил| confirmed["Заявка<br/>подтверждена"]
   confirmed -->|отгрузка| shipped["Отгружена"]
 ```
 
@@ -136,7 +136,7 @@ PDF статический: в нём всегда 9 позиций, позиц�
 ```mermaid
 flowchart TD
   Url["?status="] --> Store["scenario-store<br/>shallowRef"] --> Page["OrderPage"]
-  Data["demo-order.json"] --> Schema["zod-схема"] --> Entity["entities/order"] --> Page
+  Data["demo-order<br/>.json"] --> Schema["zod-схема"] --> Entity["entities/order"] --> Page
   Page --> Widgets["widgets"] --> Features["features"]
 ```
 
