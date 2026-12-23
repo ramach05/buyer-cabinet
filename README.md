@@ -46,31 +46,17 @@
 Статус заказа и статус оплаты — разные вещи, поэтому в интерфейсе две независимые оси. Обработка идёт по шкале, оплата живёт в отдельной карточке со своим бейджем. Покупатель одновременно видит, на каком этапе заявка и оплачен ли счёт; одно не подменяет другое.
 
 ```mermaid
-stateDiagram-v2
-    state "Заявка получена" as received
-    state "Подбираем товары" as matching
-    state "Нужно уточнение" as clarification
-    state "Предложение готово" as offerReady
-    state "Заявка подтверждена" as confirmed
-    state "Отгружена" as shipped
-    state "Заявка отменена" as cancelled
-
-    [*] --> received: заявка пришла в учётную систему
-    received --> matching: менеджер начал подбор
-    matching --> clarification: по позиции нет подходящего товара
-    clarification --> offerReady: покупатель исключил позицию
-    clarification --> matching: покупатель оставил позицию в подборе
-    matching --> offerReady: все позиции обработаны
-    offerReady --> confirmed: покупатель подтвердил
-    confirmed --> shipped: заявка отгружена
-    received --> cancelled
-    matching --> cancelled
-    clarification --> cancelled
-    offerReady --> cancelled
-    confirmed --> cancelled
-    shipped --> [*]
-    cancelled --> [*]
+flowchart TD
+  received["Заявка получена"] -->|начат подбор| matching["Подбираем товары"]
+  matching -->|нет товара| clarification["Нужно уточнение"]
+  clarification -->|позиция исключена| offerReady["Предложение готово"]
+  clarification -->|позиция в подборе| matching
+  matching -->|все обработаны| offerReady
+  offerReady -->|подтвердил| confirmed["Заявка подтверждена"]
+  confirmed -->|отгрузка| shipped["Отгружена"]
 ```
+
+Отмена в шкалу не входит: заявку можно отменить на любом этапе до отгрузки, после этого прогресс гаснет, а счёт помечается аннулированным.
 
 | Этап                | Что видит покупатель                                                   | Нужно действие |
 | ------------------- | ---------------------------------------------------------------------- | -------------- |
@@ -148,14 +134,10 @@ PDF статический: в нём всегда 9 позиций, позиц�
 ## Архитектура
 
 ```mermaid
-flowchart LR
-  Url["?status="] --> Store["scenario-store<br/>shallowRef"]
-  Store --> Page["OrderPage"]
-  Data["demo-order.json"] --> Schema["zod-схема"]
-  Schema --> Entity["entities/order"]
-  Entity --> Page
-  Page --> Widgets["widgets: шапка, статус, позиции, итог, оплата, плательщик"]
-  Widgets --> Features["features: скачивание счёта, действия покупателя"]
+flowchart TD
+  Url["?status="] --> Store["scenario-store<br/>shallowRef"] --> Page["OrderPage"]
+  Data["demo-order.json"] --> Schema["zod-схема"] --> Entity["entities/order"] --> Page
+  Page --> Widgets["widgets"] --> Features["features"]
 ```
 
 ```text

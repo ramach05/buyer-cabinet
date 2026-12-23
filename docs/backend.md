@@ -12,91 +12,27 @@
 
 ## Модель данных
 
+Заявка, подбор и участники:
+
 ```mermaid
 erDiagram
     organizations ||--o{ users : has
     organizations ||--o{ orders : owns
     orders ||--o{ order_lines : contains
     order_lines ||--o{ line_offers : matched_by
+    orders ||--o{ order_events : audited_by
+```
+
+Счёт и оплата:
+
+```mermaid
+erDiagram
     orders ||--o{ invoices : billed_by
     invoices ||--o{ invoice_lines : snapshots
     invoices ||--o{ payments : paid_by
-    orders ||--o{ order_events : audited_by
-
-    organizations {
-        uuid id PK
-        text name
-        text inn
-        text kpp
-        text kind
-    }
-    users {
-        uuid id PK
-        uuid organization_id FK
-        text email
-        text role
-    }
-    orders {
-        uuid id PK
-        uuid buyer_organization_id FK
-        text number
-        text stage
-        text payment_status
-        timestamptz created_at
-    }
-    order_lines {
-        uuid id PK
-        uuid order_id FK
-        text client_name
-        integer quantity
-        text unit
-        text status
-    }
-    line_offers {
-        uuid id PK
-        uuid order_line_id FK
-        text supplier_name
-        text supplier_sku
-        bigint unit_price_kopecks
-        bigint line_total_kopecks
-        text shipping_eta
-        text status
-    }
-    invoices {
-        uuid id PK
-        uuid order_id FK
-        text number
-        text status
-        integer version
-        text file_key
-        timestamptz issued_at
-    }
-    invoice_lines {
-        uuid id PK
-        uuid invoice_id FK
-        uuid line_offer_id FK
-        text name
-        integer quantity
-        bigint unit_price_kopecks
-        bigint line_total_kopecks
-    }
-    payments {
-        uuid id PK
-        uuid invoice_id FK
-        bigint amount_kopecks
-        text status
-        text provider_payment_id
-        timestamptz paid_at
-    }
-    order_events {
-        uuid id PK
-        uuid order_id FK
-        uuid actor_id FK
-        text event_type
-        jsonb payload
-        timestamptz created_at
-    }
 ```
+
+Полный набор полей, типов и ограничений — в DDL ниже.
 
 ## PostgreSQL DDL
 
