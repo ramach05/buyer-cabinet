@@ -47,18 +47,26 @@
 
 ```mermaid
 stateDiagram-v2
+    state "Заявка получена" as received
+    state "Подбираем товары" as matching
+    state "Нужно уточнение" as clarification
+    state "Предложение готово" as offerReady
+    state "Заявка подтверждена" as confirmed
+    state "Отгружена" as shipped
+    state "Заявка отменена" as cancelled
+
     [*] --> received: заявка пришла в учётную систему
     received --> matching: менеджер начал подбор
     matching --> clarification: по позиции нет подходящего товара
-    clarification --> offer-ready: покупатель исключил позицию
+    clarification --> offerReady: покупатель исключил позицию
     clarification --> matching: покупатель оставил позицию в подборе
-    matching --> offer-ready: все позиции обработаны
-    offer-ready --> confirmed: покупатель подтвердил
+    matching --> offerReady: все позиции обработаны
+    offerReady --> confirmed: покупатель подтвердил
     confirmed --> shipped: заявка отгружена
     received --> cancelled
     matching --> cancelled
     clarification --> cancelled
-    offer-ready --> cancelled
+    offerReady --> cancelled
     confirmed --> cancelled
     shipped --> [*]
     cancelled --> [*]
